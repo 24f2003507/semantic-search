@@ -23,8 +23,11 @@ class SearchRequest(BaseModel):
     query: str
     candidates: list[str]
 
+@app.get("/")
+def root():
+    return {"status": "ok"}
 
-@app.post("/")
+@app.post("/rank")
 def semantic_search(req: SearchRequest):
     # Batch all texts into one embedding request
     texts = [req.query] + req.candidates
